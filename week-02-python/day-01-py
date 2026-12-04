@@ -1,0 +1,64 @@
+import json
+
+student = {
+    "name": "Umaira",
+    "age": 22,
+    "city": "Hyderabad"
+}
+
+data = json.dumps(student)
+
+print(data)
+print(type(data))
+
+import json
+
+student = {
+    "name": "Umaira",
+    "age": 22,
+    "course": "Python"
+}
+
+with open("student.json", "w") as file:
+    json.dump(student, file, indent=4)
+
+print("Data saved successfully")
+
+import json
+
+with open("student.json", "r") as file:
+    student = json.load(file)
+
+print(student)
+print(student["name"])   
+
+try:
+    a = 10
+    b = 0
+
+    result = a / b
+
+    print(result)
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+students = []
+
+@app.route("/students", methods=["POST"])
+def add_student():
+    data = request.get_json()
+
+    students.append(data)
+
+    return jsonify({
+        "message": "Student added successfully",
+        "student": data
+    }), 201
+
+if __name__ == "__main__":
+    app.run(debug=True)    

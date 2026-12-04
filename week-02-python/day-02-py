@@ -1,0 +1,50 @@
+try:
+    print("Program started")
+
+    result = 10 / 0
+
+except ZeroDivisionError:
+    print("Error occurred")
+
+finally:
+    print("Program completed")
+
+try:
+    number = 10
+
+    result = number / 2
+
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+else:
+    print("Result:", result)
+
+finally:
+    print("Finished")  
+
+import time
+
+attempt = 1
+
+while attempt <= 3:
+
+    try:
+        print("Attempt:", attempt)
+
+        result = 10 / 0
+
+        print(result)
+        break
+
+    except ZeroDivisionError:
+        print("Error occurred")
+
+        attempt += 1
+
+        time.sleep(2)
+
+else:
+    print("All attempts failed")   
+
+  
